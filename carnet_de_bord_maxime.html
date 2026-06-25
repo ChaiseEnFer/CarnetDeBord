@@ -1,0 +1,1364 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Carnet de Bord — Maxime Brunel</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg: #12102a;
+    --grid: rgba(139,127,245,0.12);
+    --accent: #f5c842;
+    --purple: #8b7ff5;
+    --purple-light: #c4beff;
+    --pink: #ffcce0;
+    --text: #f0eeff;
+    --text-dim: #a89fcc;
+    --win-bg: #ffffff;
+    --win-inner: #e8e6ff;
+    --win-border: #d0ccf5;
+    --display: 'Space Grotesk', sans-serif;
+    --body: 'Inter', sans-serif;
+    --nav-w: 220px;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background-color: var(--bg);
+    background-image:
+      linear-gradient(var(--grid) 1px, transparent 1px),
+      linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+    background-size: 28px 28px;
+    font-family: var(--body);
+    color: var(--text);
+    min-height: 100vh;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed;
+    top: 0; left: 0;
+    width: var(--nav-w);
+    height: 100vh;
+    background: rgba(18,16,42,0.95);
+    border-right: 1px solid rgba(139,127,245,0.25);
+    display: flex;
+    flex-direction: column;
+    padding: 24px 0;
+    z-index: 100;
+    overflow-y: auto;
+  }
+  nav .nav-logo {
+    padding: 0 20px 20px;
+    border-bottom: 1px solid rgba(139,127,245,0.2);
+    margin-bottom: 16px;
+  }
+  nav .nav-logo h2 {
+    font-family: var(--display);
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--accent);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    line-height: 1.3;
+  }
+  nav .nav-logo p { font-size: 11px; color: var(--text-dim); margin-top: 4px; }
+
+  nav a {
+    display: block;
+    padding: 9px 20px;
+    font-family: var(--display);
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--text-dim);
+    text-decoration: none;
+    border-left: 3px solid transparent;
+    transition: all 0.2s;
+    line-height: 1.4;
+  }
+  nav a:hover, nav a.active {
+    color: var(--text);
+    border-left-color: var(--accent);
+    background: rgba(245,200,66,0.06);
+  }
+  nav a .tag {
+    display: inline-block;
+    background: rgba(139,127,245,0.2);
+    color: var(--purple-light);
+    font-size: 10px;
+    padding: 1px 5px;
+    border-radius: 3px;
+    margin-left: 4px;
+    vertical-align: middle;
+  }
+
+  /* ── MAIN ── */
+  main {
+    margin-left: var(--nav-w);
+    padding: 40px 48px 80px;
+    max-width: 960px;
+  }
+
+  /* ── WINDOW ── */
+  .window {
+    background: var(--win-bg);
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 8px 40px rgba(0,0,0,0.4), 0 0 0 1px rgba(255,255,255,0.07);
+    margin-bottom: 48px;
+    scroll-margin-top: 32px;
+  }
+  .win-bar {
+    background: var(--accent);
+    padding: 10px 16px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .win-bar h3 {
+    font-family: var(--display);
+    font-size: 14px;
+    font-weight: 700;
+    color: #2a1f00;
+  }
+  .win-controls {
+    display: flex; gap: 6px;
+  }
+  .win-controls span {
+    width: 12px; height: 12px;
+    border-radius: 50%;
+    background: rgba(0,0,0,0.25);
+    display: inline-block;
+  }
+  .win-body {
+    padding: 32px 36px;
+    color: #2d2060;
+  }
+
+  /* ── HERO (slide 1) ── */
+  .hero .win-body {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    padding: 48px 48px;
+    background: linear-gradient(135deg, #f8f7ff 60%, #e8e6ff);
+  }
+  .hero-text h1 {
+    font-family: var(--display);
+    font-size: 52px;
+    font-weight: 700;
+    color: #2d1f80;
+    line-height: 1.05;
+    margin-bottom: 20px;
+  }
+  .hero-badge {
+    display: inline-block;
+    background: var(--pink);
+    color: #7a2050;
+    font-family: var(--display);
+    font-weight: 700;
+    font-size: 15px;
+    padding: 10px 20px;
+    border-radius: 6px;
+    margin-bottom: 12px;
+  }
+  .hero-meta {
+    font-size: 13px;
+    color: #7a70b0;
+    margin-top: 8px;
+  }
+  .hero-icon {
+    font-size: 80px;
+    flex-shrink: 0;
+  }
+  .school-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: var(--win-inner);
+    border: 1px solid var(--win-border);
+    border-radius: 6px;
+    padding: 6px 12px;
+    font-size: 12px;
+    color: #6050a0;
+    font-weight: 600;
+    margin-top: 12px;
+    font-family: var(--display);
+  }
+  .school-badge .cn { color: #e02020; font-weight: 800; }
+
+  /* ── SOMMAIRE ── */
+  .sommaire-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+  .sommaire-item {
+    background: var(--win-inner);
+    border-radius: 8px;
+    padding: 12px 16px;
+    font-family: var(--display);
+    font-weight: 600;
+    font-size: 13px;
+    color: #3d2fa0;
+    border-left: 3px solid var(--purple);
+    cursor: pointer;
+    transition: background 0.15s;
+  }
+  .sommaire-item:hover { background: #ddd9ff; }
+
+  /* ── INTRO BLOCK ── */
+  .intro-text {
+    font-size: 16px;
+    line-height: 1.7;
+    color: #3d2f80;
+    text-align: center;
+    max-width: 580px;
+    margin: 0 auto;
+  }
+  .intro-text + .intro-text { margin-top: 20px; }
+
+  /* ── UE CARD ── */
+  .ue-content {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+  .ue-box {
+    background: var(--win-inner);
+    border-radius: 8px;
+    padding: 18px 20px;
+    font-size: 14px;
+    line-height: 1.65;
+    color: #3d2f80;
+    border: 1px solid var(--win-border);
+  }
+  .ue-box.highlight {
+    background: #2d1f80;
+    color: #e8e4ff;
+    border: none;
+    font-weight: 500;
+  }
+  .ue-box.highlight strong { color: var(--accent); }
+  .ue-lang-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: #6b2fb5;
+    color: white;
+    font-family: var(--display);
+    font-weight: 700;
+    font-size: 22px;
+    padding: 8px 16px;
+    border-radius: 8px;
+    margin-bottom: 20px;
+  }
+
+  /* ── SECTION TITLE ── */
+  .section-label {
+    font-family: var(--display);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 6px;
+  }
+  .win-body h2 {
+    font-family: var(--display);
+    font-size: 26px;
+    font-weight: 700;
+    color: #2d1f80;
+    margin-bottom: 20px;
+  }
+
+  /* ── TABLE ── */
+  .skill-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+  }
+  .skill-table th {
+    background: #2d1f80;
+    color: white;
+    font-family: var(--display);
+    font-weight: 600;
+    padding: 10px 12px;
+    text-align: left;
+    font-size: 12px;
+  }
+  .skill-table td {
+    padding: 10px 12px;
+    border-bottom: 1px solid var(--win-border);
+    color: #3d2f80;
+    vertical-align: middle;
+  }
+  .skill-table tr:nth-child(even) td { background: var(--win-inner); }
+  .check {
+    display: inline-block;
+    width: 20px; height: 20px;
+    background: #2d1f80;
+    color: white;
+    border-radius: 4px;
+    text-align: center;
+    font-size: 13px;
+    line-height: 20px;
+    font-weight: 700;
+  }
+  .check.yes { background: #2d8055; }
+  .check.partial { background: #a06020; }
+  .check.no { background: #901e1e; }
+  .check.study { background: #6b2fb5; }
+
+  /* ── FICHE POSTE ── */
+  .fiche-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+  }
+  .fiche-section h4 {
+    font-family: var(--display);
+    font-size: 13px;
+    font-weight: 700;
+    color: #2d1f80;
+    margin-bottom: 10px;
+    padding-bottom: 6px;
+    border-bottom: 2px solid var(--purple);
+  }
+  .fiche-section p, .fiche-section li {
+    font-size: 13px;
+    color: #3d2f80;
+    line-height: 1.65;
+  }
+  .fiche-section ul { padding-left: 16px; }
+  .fiche-section ul li { margin-bottom: 4px; }
+  .fiche-info-row {
+    display: flex; gap: 8px; margin-bottom: 6px; align-items: baseline;
+  }
+  .fiche-info-row .label {
+    font-family: var(--display);
+    font-size: 11px;
+    font-weight: 700;
+    color: #7a60c0;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    min-width: 80px;
+  }
+  .fiche-info-row .val {
+    font-size: 13px;
+    color: #2d1f80;
+    font-weight: 500;
+  }
+  .project-tag {
+    display: inline-block;
+    background: var(--pink);
+    color: #7a2050;
+    font-family: var(--display);
+    font-size: 11px;
+    font-weight: 700;
+    padding: 3px 10px;
+    border-radius: 20px;
+    margin: 4px 4px 4px 0;
+  }
+
+  /* ── RECHERCHE POSTE ── */
+  .recherche-cols {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+  }
+  .recherche-block h4 {
+    font-family: var(--display);
+    font-size: 14px;
+    font-weight: 700;
+    color: #2d1f80;
+    margin-bottom: 12px;
+  }
+  .recherche-block p {
+    font-size: 13px; color: #3d2f80; line-height: 1.65; margin-bottom: 10px;
+  }
+  .competence-pill {
+    display: inline-block;
+    background: #2d1f80;
+    color: white;
+    font-size: 11px;
+    font-family: var(--display);
+    font-weight: 600;
+    padding: 4px 10px;
+    border-radius: 20px;
+    margin: 3px;
+  }
+  .atout-item {
+    display: flex; gap: 10px; margin-bottom: 12px; align-items: flex-start;
+  }
+  .atout-icon { font-size: 18px; flex-shrink: 0; margin-top: 2px; }
+  .atout-text h5 {
+    font-family: var(--display);
+    font-size: 12px;
+    font-weight: 700;
+    color: #2d1f80;
+    margin-bottom: 2px;
+  }
+  .atout-text p { font-size: 12px; color: #3d2f80; line-height: 1.5; }
+
+  /* ── PROJET SECTION ── */
+  .projet-split {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+  }
+
+  /* ── TOOLS TABLE ── */
+  .tools-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+  }
+  .tools-table th {
+    background: #3d2f80;
+    color: white;
+    font-family: var(--display);
+    font-weight: 600;
+    padding: 10px 14px;
+    text-align: left;
+    font-size: 12px;
+  }
+  .tools-table td {
+    padding: 10px 14px;
+    border-bottom: 1px solid var(--win-border);
+    color: #3d2f80;
+  }
+  .tools-table tr:nth-child(even) td { background: var(--win-inner); }
+  .dot { width: 10px; height: 10px; border-radius: 50%; display: inline-block; }
+  .dot.reperage { background: #f5c842; }
+  .dot.encours { background: #8b7ff5; }
+  .dot.maitrise { background: #2d8055; }
+
+  /* ── DIVIDER ── */
+  .chapter-divider {
+    text-align: center;
+    margin: 60px 0 40px;
+    position: relative;
+  }
+  .chapter-divider::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 0; right: 0;
+    height: 1px;
+    background: rgba(139,127,245,0.3);
+  }
+  .chapter-divider span {
+    position: relative;
+    background: var(--bg);
+    padding: 0 20px;
+    font-family: var(--display);
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--purple);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+  }
+
+  /* ── L2 TITLE ── */
+  .l2-title .win-body {
+    background: linear-gradient(135deg, #1a0a4a, #3d2fa0);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 120px;
+  }
+  .l2-title .win-body h2 {
+    color: white;
+    font-size: 42px;
+    margin: 0;
+    text-align: center;
+  }
+
+  /* ── STATUS BADGE ── */
+  .status-good { color: #1a7040; background: #d4f5e2; }
+  .status-mid { color: #7a5500; background: #fff3cd; }
+  .status-hard { color: #7a1a1a; background: #ffe0e0; }
+  .status-badge {
+    display: inline-block;
+    padding: 3px 10px;
+    border-radius: 20px;
+    font-family: var(--display);
+    font-size: 11px;
+    font-weight: 700;
+  }
+
+  /* ── PAGE INDICATOR ── */
+  .page-num {
+    font-size: 11px;
+    color: var(--text-dim);
+    text-align: right;
+    margin-top: 4px;
+    font-family: var(--display);
+  }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 860px) {
+    nav { display: none; }
+    main { margin-left: 0; padding: 20px; }
+    .fiche-grid, .recherche-cols, .projet-split, .sommaire-grid { grid-template-columns: 1fr; }
+    .hero-text h1 { font-size: 36px; }
+    .hero-icon { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ── NAVIGATION ── -->
+<nav>
+  <div class="nav-logo">
+    <h2>Carnet de Bord</h2>
+    <p>Maxime Brunel · Cnam Enjmin</p>
+  </div>
+  <a href="#intro">Introduction</a>
+  <a href="#l1">— L1 <span class="tag">Licence 1</span></a>
+  <a href="#cs1">C# 1 · USRS45</a>
+  <a href="#cs2">C# 2 · USRS46</a>
+  <a href="#audio">Conception Sonore</a>
+  <a href="#visuel">Conception Visuel</a>
+  <a href="#usrs48">USRS48</a>
+  <a href="#usrs47">USRS47</a>
+  <a href="#isalyx">Poste Isalyx</a>
+  <a href="#recherche">Recherche Alternance</a>
+  <a href="#sandblock">Poste SandBlock</a>
+  <a href="#skills-l1">Compétences L1</a>
+  <a href="#l2">— L2 <span class="tag">Licence 2</span></a>
+  <a href="#lpo">Poste Lunette p/ Tous</a>
+  <a href="#cpp">C++</a>
+  <a href="#gamedesign">Game Design</a>
+  <a href="#usrs4f">USRS4F</a>
+  <a href="#usrs4d">USRS4D</a>
+  <a href="#usrs4s">USRS4S</a>
+  <a href="#usrs4q">USRS4Q</a>
+  <a href="#usrs4p">USRS4P</a>
+  <a href="#projet-fin">Projet Fin d'Année</a>
+  <a href="#skills-l2">Compétences L2</a>
+</nav>
+
+<!-- ── MAIN ── -->
+<main>
+
+  <!-- HERO -->
+  <div class="window hero" id="hero">
+    <div class="win-bar">
+      <h3>le <strong>cnam</strong> enjmin</h3>
+      <div class="win-controls"><span></span><span></span><span></span></div>
+    </div>
+    <div class="win-body">
+      <div class="hero-text">
+        <p class="section-label">Première année de licence</p>
+        <h1>Carnet<br>de bord</h1>
+        <div class="hero-badge">Maxime Brunel</div>
+        <div class="school-badge">
+          <span class="cn">le c<strong>nam</strong></span> enjmin
+        </div>
+        <p class="hero-meta">Professeure Amandine Bourdin</p>
+      </div>
+      <div class="hero-icon">🎮</div>
+    </div>
+  </div>
+
+  <!-- SOMMAIRE -->
+  <div class="window" id="sommaire">
+    <div class="win-bar">
+      <h3>Sommaire</h3>
+      <div class="win-controls"><span></span><span></span><span></span></div>
+    </div>
+    <div class="win-body">
+      <div class="sommaire-grid">
+        <a href="#intro" class="sommaire-item">📖 Introduction</a>
+        <a href="#cs1" class="sommaire-item">💻 USRS45 — Cours C# (1)</a>
+        <a href="#cs2" class="sommaire-item">💻 USRS46 — Cours C# (2)</a>
+        <a href="#audio" class="sommaire-item">🎵 USRS332F — Conception Sonore</a>
+        <a href="#visuel" class="sommaire-item">🎨 USRS4A — Conception Visuel</a>
+        <a href="#usrs48" class="sommaire-item">⚙️ USRS48</a>
+        <a href="#usrs47" class="sommaire-item">🖥️ USRS47</a>
+        <a href="#isalyx" class="sommaire-item">🏢 Fiche de poste Isalyx</a>
+        <a href="#recherche" class="sommaire-item">🔍 Recherche Alternance</a>
+        <a href="#sandblock" class="sommaire-item">🎲 Fiche de poste SandBlock</a>
+        <a href="#skills-l1" class="sommaire-item">📊 Tableau de compétences L1</a>
+        <a href="#l2" class="sommaire-item">🎓 Carnet de bord L2</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- INTRODUCTION -->
+  <div class="window" id="intro">
+    <div class="win-bar">
+      <h3>Introduction</h3>
+      <div class="win-controls"><span></span><span></span><span></span></div>
+    </div>
+    <div class="win-body" style="text-align:center; padding: 40px 48px;">
+      <p class="intro-text">
+        Cette première version du carnet de bord servira de réflexion sur ma formation ainsi que sur la période de préformation. Je reviendrai sur chaque UE en détaillant les apprentissages réalisés, les éléments marquants à retenir, ainsi que les difficultés rencontrées.
+      </p>
+      <br>
+      <p class="intro-text">
+        Des matrices de compétences seront également incluses pour visualiser mon évolution. Étant donné que je n'ai pas encore signé mon contrat avec l'entreprise, aucune analyse ou retour d'expérience sur celle-ci ne sera abordé à ce stade.
+      </p>
+    </div>
+  </div>
+
+  <div class="chapter-divider" id="l1"><span>Licence 1</span></div>
+
+  <!-- C# 1 -->
+  <div class="window" id="cs1">
+    <div class="win-bar">
+      <h3>Le commencement — UE C# 1 · USRS45 · Emma Prudent</h3>
+      <div class="win-controls"><span></span><span></span><span></span></div>
+    </div>
+    <div class="win-body">
+      <div class="ue-lang-badge">C#</div>
+      <div class="ue-content">
+        <div class="ue-box">
+          Le test réalisé pour le concours d'entrée pour la licence était ma seule expérience avec le C#. Avec une approche globale de la programmation et une introduction au langage, j'ai rapidement évolué et pu me focaliser sur le projet final.
+        </div>
+        <div class="ue-box">
+          Le projet final fait avec Thybault Jallu m'a permis d'approfondir mes compétences en gestion d'un groupe ainsi que d'apprendre brièvement un nouveau langage, le WPF. En d'autres termes, comment garantir que chacun se sente inclus et puisse mettre en pratique sa vision dans un projet collectif tout en ne restant pas figé sur certaines idées.
+        </div>
+        <div class="ue-box">
+          En ce qui concerne la programmation, j'ai essayé de toute nouvelle technologie, mais une fois de plus, je n'ai rencontré aucune difficulté réelle en C# mais en XAML (WPF) il m'a fallu du temps car je n'avais jamais fait de langage web.
+        </div>
+        <div class="ue-box highlight">
+          <strong>En bref, cette UE m'a principalement donné l'occasion</strong> de me relancer dans la programmation, de prendre connaissance des particularités du langage et de m'organiser en groupe de programmation.
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- C# 2 -->
+  <div class="window" id="cs2">
+    <div class="win-bar">
+      <h3>Le commencement — UE C# 2 · USRS46 · Emma Prudent</h3>
+      <div class="win-controls"><span></span><span></span><span></span></div>
+    </div>
+    <div class="win-body">
+      <div class="ue-lang-badge">C#</div>
+      <div class="ue-content">
+        <div class="ue-box">
+          La notion de POO ne m'était pas tout à fait inconnue ayant des bases en Python. J'ai pris la décision de m'y consacrer quelques temps avant de débuter cette UE après avoir passé un test technique où le principal souci résidait dans le manque de POO dans mon code.
+        </div>
+        <div class="ue-box">
+          La plupart de mon temps a donc été consacré à la compréhension des divers termes de la POO, à l'approfondissement des différentes facettes de ces termes et surtout à leur enregistrement dans mon carnet. J'ai dû prendre un peu de retard sur le projet final, mais cela s'est avéré très bénéfique à long terme.
+        </div>
+        <div class="ue-box highlight">
+          Ainsi, grâce à cette UE, j'ai pu découvrir une meilleure méthode d'organisation notamment grâce à l'<strong>UML</strong>, et encore aujourd'hui je continue d'acquérir des connaissances dessus.
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CONCEPTION SONORE -->
+  <div class="window" id="audio">
+    <div class="win-bar">
+      <h3>Mes débuts dans le monde de l'audio — USRS332F</h3>
+      <div class="win-controls"><span></span><span></span><span></span></div>
+    </div>
+    <div class="win-body">
+      <div class="ue-lang-badge">🎵 Son</div>
+      <div class="projet-split">
+        <div>
+          <div class="ue-box" style="margin-bottom:14px;">
+            Cette UE portait sur la création d'un montage audio sur une vidéo ainsi que sur l'intégration du son dans une scène Unity. Jusqu'à présent, je n'avais jamais fait de montage audio, ce qui signifie que les notions abordées étaient entièrement nouvelles pour moi.
+          </div>
+          <div class="ue-box" style="margin-bottom:14px;">
+            Sur le plan théorique, je n'ai pas acquis une compréhension solide des concepts liés à la conception sonore, comme les termes techniques ou les mécanismes du son. Bien que j'aie réussi les QCM après plusieurs essais, je ne serais pas capable d'expliquer ces notions à quelqu'un d'autre. Il est donc nécessaire pour moi de poursuivre mes recherches personnelles et de m'évaluer régulièrement sur ces aspects.
+          </div>
+          <div class="ue-box">
+            En ce qui concerne la pratique, celle-ci se divise en deux parties. La phase de montage s'est relativement bien déroulée. J'ai particulièrement apprécié cet exercice, qui laissait une grande liberté de création.
+          </div>
+        </div>
+        <div>
+          <div class="ue-box" style="margin-bottom:14px;">
+            Cependant, j'ai réalisé ce montage de manière peu rigoureuse, en exploitant seulement une partie des outils disponibles dans <strong>DaVinci Resolve</strong>. Ce manque d'utilisation des fonctionnalités avancées résulte principalement d'un déficit de connaissances et de familiarité avec l'outil, ainsi que de mes lacunes théoriques.
+          </div>
+          <div class="ue-box" style="margin-bottom:14px;">
+            L'intégration dans <strong>Unity</strong>, en revanche, a été plus aisée. J'ai pu approfondir mes compétences dans la gestion de l'audio avec Unity et combler les lacunes qui subsistaient. Désormais, je maîtrise bien l'utilisation des mixers, une fonctionnalité qui me posait problème auparavant.
+          </div>
+          <div class="ue-box highlight">
+            En conclusion, cette UE m'a laissé un bilan <strong>mitigé</strong>. Si le volet théorique nécessite une révision complète, le côté pratique est maîtrisé, ce qui me permet désormais de produire un Sound Design convaincant pour un jeu.
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CONCEPTION VISUEL -->
+  <div class="window" id="visuel">
+    <div class="win-bar">
+      <h3>USRS4A — Conception Visuel</h3>
+      <div class="win-controls"><span></span><span></span><span></span></div>
+    </div>
+    <div class="win-body">
+      <div class="ue-lang-badge">🎨 Blender</div>
+      <div class="ue-content">
+        <div class="ue-box">
+          Au cours de cette session, j'ai découvert certains raccourcis de Blender, ce qui m'a permis de mieux naviguer dans l'interface et d'accélérer mon travail. Ces outils simples mais efficaces ont facilité la manipulation d'objets et m'ont aidé à mieux comprendre le fonctionnement du logiciel.
+        </div>
+        <div class="ue-box">
+          Côté pratique, j'ai réalisé un arbre ainsi que deux cubes colorés. Bien que ces créations soient simples, elles m'ont permis d'explorer les bases de la modélisation et d'appliquer des couleurs basiques, sans entrer dans les détails des shaders ou des matériaux complexes. Cet exercice m'a offert une première approche accessible pour expérimenter avec Blender et poser les bases d'un apprentissage plus approfondi.
+        </div>
+        <div class="ue-box highlight">
+          En janvier 2025, j'ai finalisé mon projet et, grâce à l'aide de certains camarades, j'ai acquis une bien <strong>meilleure compréhension de Blender</strong>.
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- USRS48 -->
+  <div class="window" id="usrs48">
+    <div class="win-bar">
+      <h3>UE USRS48 — Algorithmie & Tri</h3>
+      <div class="win-controls"><span></span><span></span><span></span></div>
+    </div>
+    <div class="win-body">
+      <div class="ue-lang-badge">⚙️ Algo</div>
+      <div class="ue-content">
+        <div class="ue-box">
+          Il s'agissait de scripts permettant de trier des listes selon différents critères. L'objectif était de comparer plusieurs méthodes de tri en fonction de leurs performances et de leurs comportements sur divers jeux de données.
+        </div>
+        <div class="ue-box">
+          Ce genre d'exercice m'était déjà familier grâce à la spécialité NSI suivie au lycée, où j'avais pu explorer plusieurs algorithmes classiques comme le tri à bulles, le tri par sélection ou encore le tri rapide.
+        </div>
+        <div class="ue-box highlight">
+          Replonger dans ce sujet m'a permis de <strong>renforcer mes bases en algorithmie</strong> tout en mettant en pratique des approches plus structurées et adaptées à des cas concrets, comme l'optimisation de la vitesse ou la gestion de gros volumes de données.
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- USRS47 -->
+  <div class="window" id="usrs47">
+    <div class="win-bar">
+      <h3>UE USRS47 — Architecture de l'ordinateur</h3>
+      <div class="win-controls"><span></span><span></span><span></span></div>
+    </div>
+    <div class="win-body">
+      <div class="ue-lang-badge">🖥️ Archi</div>
+      <div class="ue-content">
+        <div class="ue-box">
+          Grâce à la spécialité NSI suivie au lycée, j'avais déjà acquis les bases de l'architecture d'un ordinateur : processeur, mémoire, bus, instructions machines… Ces connaissances m'ont été très utiles et m'ont permis d'aborder ce cours avec une certaine aisance.
+        </div>
+        <div class="ue-box">
+          Je ne découvrais pas tout, ce qui m'a permis de me concentrer davantage sur les aspects plus techniques et approfondis, comme la compréhension du cycle d'instruction ou les logiques combinatoires.
+        </div>
+        <div class="ue-box highlight">
+          Cette UE a donc été une belle occasion de <strong>consolider mes acquis</strong> tout en les poussant plus loin dans un cadre plus structuré et exigeant.
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- FICHE POSTE ISALYX -->
+  <div class="window" id="isalyx">
+    <div class="win-bar">
+      <h3>Fiche de poste — Développeur · Isalyx</h3>
+      <div class="win-controls"><span></span><span></span><span></span></div>
+    </div>
+    <div class="win-body">
+      <div class="fiche-grid">
+        <div>
+          <div class="fiche-section" style="margin-bottom:20px;">
+            <h4>1. Fonctions</h4>
+            <div class="fiche-info-row"><span class="label">Structure</span><span class="val">Isalyx</span></div>
+            <div class="fiche-info-row"><span class="label">Nom</span><span class="val">Brunel Maxime</span></div>
+            <div class="fiche-info-row"><span class="label">Supérieur</span><span class="val">Yohan Debusscher</span></div>
+          </div>
+          <div class="fiche-section">
+            <h4>2. Mission globale</h4>
+            <p>Dans l'équipe de développement, j'étais chargé de développer le début d'un site internet pour une école. Travailler en équipe avec un autre alternant afin de développer un site internet pour une école nommée <strong>OXO</strong>.</p>
+          </div>
+        </div>
+        <div>
+          <div class="fiche-section" style="margin-bottom:20px;">
+            <h4>3. Domaine d'activité — Site web</h4>
+            <ul>
+              <li>Créer de nouvelles pages</li>
+              <li>Intégrer de nouveaux visuels</li>
+              <li>Corriger d'éventuelles erreurs</li>
+            </ul>
+          </div>
+          <div class="fiche-section">
+            <h4>4. Compétences requises</h4>
+            <div>
+              <span class="project-tag">HTML</span>
+              <span class="project-tag">CSS</span>
+              <span class="project-tag">JavaScript</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- RECHERCHE ALTERNANCE -->
+  <div class="window" id="recherche">
+    <div class="win-bar">
+      <h3>Fiche de Recherche de Poste — Maxime Brunel</h3>
+      <div class="win-controls"><span></span><span></span><span></span></div>
+    </div>
+    <div class="win-body">
+      <div class="recherche-cols">
+        <div class="recherche-block">
+          <h4>1. Mon profil & compétences</h4>
+          <p>Dans le cadre de ma recherche d'alternance en développement jeu vidéo, je mets en place une démarche structurée pour optimiser ma candidature.</p>
+          <div style="margin:10px 0;">
+            <span class="competence-pill">C# (Unity)</span>
+            <span class="competence-pill">Python</span>
+            <span class="competence-pill">HTML / CSS</span>
+            <span class="competence-pill">Bases de données</span>
+            <span class="competence-pill">Git</span>
+            <span class="competence-pill">Visual Studio</span>
+          </div>
+          <h4 style="margin-top:16px;">Stratégie de recherche</h4>
+          <ul style="font-size:13px;color:#3d2f80;line-height:1.7;padding-left:18px;margin-top:8px;">
+            <li>Identification des studios en phase avec mon profil</li>
+            <li>Adaptation du CV et lettres de motivation</li>
+            <li>Utilisation de plateformes professionnelles et réseaux</li>
+            <li>Suivi rigoureux des candidatures et retours</li>
+          </ul>
+        </div>
+        <div class="recherche-block">
+          <h4>2. Comment je me vends</h4>
+          <div class="atout-item">
+            <div class="atout-icon">🎯</div>
+            <div class="atout-text">
+              <h5>Passion et engagement</h5>
+              <p>Investi dans l'univers du jeu vidéo, je consacre mon temps à développer mes compétences et à travailler sur des projets personnels.</p>
+            </div>
+          </div>
+          <div class="atout-item">
+            <div class="atout-icon">🔄</div>
+            <div class="atout-text">
+              <h5>Capacité d'adaptation</h5>
+              <p>Mon parcours m'a permis d'acquérir une approche agile du développement et une bonne compréhension des enjeux du secteur.</p>
+            </div>
+          </div>
+          <div class="atout-item">
+            <div class="atout-icon">📚</div>
+            <div class="atout-text">
+              <h5>Curiosité et apprentissage continu</h5>
+              <p>Je cherche toujours à améliorer mes compétences, que ce soit par la formation, la veille technologique ou les projets concrets.</p>
+            </div>
+          </div>
+          <div class="atout-item">
+            <div class="atout-icon">🤝</div>
+            <div class="atout-text">
+              <h5>Collaboration et communication</h5>
+              <p>Travailler en équipe est essentiel pour moi, et je suis toujours prêt à partager mes idées et à apprendre des autres.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- FICHE POSTE SANDBLOCK -->
+  <div class="window" id="sandblock">
+    <div class="win-bar">
+      <h3>Fiche de poste — Développeur · SandBlock</h3>
+      <div class="win-controls"><span></span><span></span><span></span></div>
+    </div>
+    <div class="win-body">
+      <div class="fiche-grid">
+        <div>
+          <div class="fiche-section" style="margin-bottom:20px;">
+            <h4>1. Fonctions</h4>
+            <div class="fiche-info-row"><span class="label">Structure</span><span class="val">SandBlock</span></div>
+            <div class="fiche-info-row"><span class="label">Nom</span><span class="val">Brunel Maxime</span></div>
+            <div class="fiche-info-row"><span class="label">Supérieur</span><span class="val">Timothée Buchet</span></div>
+          </div>
+          <div class="fiche-section">
+            <h4>2. Mission</h4>
+            <p>Dans l'équipe de développement, je suis chargé de développer des jeux Roblox. Je suis également là pour réaliser n'importe quel projet qu'on me demande, peu importe sa catégorie (jeu vidéo ou non). Le langage utilisé diffère généralement d'un projet à un autre.</p>
+            <p style="margin-top:8px;"><em>Je n'ai pas vraiment de mission principale, cela varie selon les jours.</em></p>
+          </div>
+        </div>
+        <div>
+          <div class="fiche-section" style="margin-bottom:20px;">
+            <h4>3. Domaine d'activité — Développeur JV & Web</h4>
+            <ul>
+              <li>Créer de nouvelles pages / mécaniques de jeu</li>
+              <li>Intégrer de nouveaux visuels</li>
+              <li>Corriger d'éventuelles erreurs</li>
+            </ul>
+          </div>
+          <div class="fiche-section">
+            <h4>4. Compétences requises</h4>
+            <p>Compétences indispensables :</p>
+            <div style="margin-top:8px;">
+              <span class="project-tag">Passion des algorithmes</span>
+              <span class="project-tag">Capacité d'adaptation rapide</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div style="margin-top:24px; border-top: 1px solid var(--win-border); padding-top:20px;">
+        <div class="projet-split">
+          <div>
+            <h4 style="font-family:var(--display);font-size:14px;font-weight:700;color:#2d1f80;margin-bottom:12px;">Projets réalisés en entreprise</h4>
+            <div class="ue-box" style="margin-bottom:12px;">
+              <span class="project-tag">Roblox</span><br>
+              Un jeu Roblox très simple, réalisé dans le but d'apprendre à utiliser les outils du moteur.
+            </div>
+            <div class="ue-box">
+              <span class="project-tag">A3P</span><br>
+              Projet A3P — chargé de la partie front-end. Un jeu de cartes destiné aux associations, visant à sensibiliser les grandes entreprises à l'impact de leurs émissions de CO₂, et à leur montrer comment les réduire.
+            </div>
+          </div>
+          <div>
+            <h4 style="font-family:var(--display);font-size:14px;font-weight:700;color:#2d1f80;margin-bottom:12px;">Ce que j'en ai retiré</h4>
+            <div class="ue-box highlight">
+              Cette expérience a été bénéfique, car elle m'a permis de découvrir de nombreuses choses en lien avec mon métier, ainsi que de nouveaux langages. Elle m'a aussi <strong>confirmé que le développement web n'est pas une voie qui me correspond</strong>. J'ai pu apprendre de nouvelles technologies et découvrir concrètement le fonctionnement d'une startup de jeu vidéo.
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TABLEAU COMPETENCES L1 -->
+  <div class="window" id="skills-l1">
+    <div class="win-bar">
+      <h3>Tableau de compétences & outils — L1</h3>
+      <div class="win-controls"><span></span><span></span><span></span></div>
+    </div>
+    <div class="win-body">
+      <div class="projet-split" style="gap:24px;">
+        <div>
+          <h2 style="font-size:18px;margin-bottom:16px;">Compétences / Processus</h2>
+          <table class="skill-table">
+            <thead>
+              <tr>
+                <th>Compétence</th>
+                <th>Réalisé</th>
+                <th>Part.</th>
+                <th>Non Réalisé</th>
+                <th>Groupe ✓</th>
+                <th>Groupe ✗</th>
+                <th>À étudier</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>C#</strong></td>
+                <td><span class="check yes">✓</span></td>
+                <td></td><td></td>
+                <td><span class="check yes">✓</span></td>
+                <td></td><td></td>
+              </tr>
+              <tr>
+                <td><strong>Blender</strong></td>
+                <td></td>
+                <td><span class="check partial">~</span></td>
+                <td></td><td></td>
+                <td></td>
+                <td><span class="check study">📖</span></td>
+              </tr>
+              <tr>
+                <td><strong>POO</strong></td>
+                <td></td>
+                <td><span class="check partial">~</span></td>
+                <td></td><td></td>
+                <td><span class="check no">✗</span></td>
+                <td></td>
+              </tr>
+              <tr>
+                <td><strong>Conception sonore (montage DaVinci)</strong></td>
+                <td><span class="check yes">✓</span></td>
+                <td></td><td></td>
+                <td><span class="check yes">✓</span></td>
+                <td></td><td></td>
+              </tr>
+              <tr>
+                <td><strong>Conception sonore (Unity)</strong></td>
+                <td><span class="check yes">✓</span></td>
+                <td></td><td></td>
+                <td>Pas de groupe</td>
+                <td></td><td></td>
+              </tr>
+              <tr>
+                <td><strong>Maths</strong></td>
+                <td><span class="check yes">✓</span></td>
+                <td></td><td></td>
+                <td>Pas de groupe</td>
+                <td></td><td></td>
+              </tr>
+              <tr>
+                <td><strong>USRS48</strong></td>
+                <td></td>
+                <td><span class="check partial">~</span></td>
+                <td></td>
+                <td>Pas de groupe</td>
+                <td></td><td></td>
+              </tr>
+              <tr>
+                <td><strong>USRS47</strong></td>
+                <td></td>
+                <td><span class="check partial">~</span></td>
+                <td></td>
+                <td>Pas de groupe</td>
+                <td></td><td></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div>
+          <h2 style="font-size:18px;margin-bottom:16px;">Outils</h2>
+          <table class="tools-table">
+            <thead>
+              <tr>
+                <th>Outil</th>
+                <th><span class="dot reperage"></span> Repérage</th>
+                <th><span class="dot encours"></span> En cours</th>
+                <th><span class="dot maitrise"></span> Maîtrise</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td>Blender</td><td>✓</td><td></td><td></td></tr>
+              <tr><td>Unity</td><td></td><td></td><td>✓</td></tr>
+              <tr><td>Audacity</td><td></td><td>✓</td><td></td></tr>
+              <tr><td>DaVinci Resolve</td><td>✓</td><td></td><td></td></tr>
+              <tr><td>GitHub Desktop</td><td></td><td></td><td>✓</td></tr>
+              <tr><td>WSL (vm usrs48)</td><td>✓</td><td>✓</td><td></td></tr>
+              <tr><td>Visual Studio Code</td><td></td><td></td><td>✓</td></tr>
+              <tr><td>Visual Studio</td><td></td><td></td><td>✓</td></tr>
+              <tr><td>Git Bash</td><td></td><td>✓</td><td></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── L2 ── -->
+  <div class="chapter-divider" id="l2"><span>Licence 2</span></div>
+
+  <div class="window l2-title">
+    <div class="win-bar">
+      <h3>Carnet de bord L2</h3>
+      <div class="win-controls"><span></span><span></span><span></span></div>
+    </div>
+    <div class="win-body">
+      <h2>Carnet de bord L2</h2>
+    </div>
+  </div>
+
+  <!-- FICHE POSTE LUNETTE POUR TOUS -->
+  <div class="window" id="lpo">
+    <div class="win-bar">
+      <h3>Fiche de poste — Développeur · Lunette pour tous</h3>
+      <div class="win-controls"><span></span><span></span><span></span></div>
+    </div>
+    <div class="win-body">
+      <div class="fiche-grid">
+        <div>
+          <div class="fiche-section" style="margin-bottom:20px;">
+            <h4>Fonctions</h4>
+            <div class="fiche-info-row"><span class="label">Structure</span><span class="val">Lunette pour tous</span></div>
+            <div class="fiche-info-row"><span class="label">Nom</span><span class="val">Brunel Maxime</span></div>
+            <div class="fiche-info-row"><span class="label">Supérieur</span><span class="val">Thomas Bazire</span></div>
+          </div>
+          <div class="fiche-section">
+            <h4>Mission</h4>
+            <p>Dans l'équipe de développement, je suis chargé de développer une application de formation. L'application va servir à aider dans la formation des nouveaux venus. J'ai d'abord utilisé le C# Unity, ainsi que Vercel et désormais j'utilise Expo.</p>
+            <p style="margin-top:8px;"><em>Je n'ai pas vraiment de mission principale, car je travaille seul sur ce projet.</em></p>
+          </div>
+        </div>
+        <div>
+          <div class="fiche-section" style="margin-bottom:20px;">
+            <h4>Domaine d'activité — Développeur</h4>
+            <ul>
+              <li>Créer de nouvelles pages / nouveaux modes de quiz</li>
+              <li>Intégrer de nouveaux visuels</li>
+              <li>Corriger d'éventuelles erreurs</li>
+            </ul>
+          </div>
+          <div class="fiche-section">
+            <h4>Projets réalisés</h4>
+            <div class="ue-box highlight" style="margin-top:8px;">
+              J'ai repris la suite de la personne qui travaillait avant moi sur le projet. Après avoir réorganisé le projet, j'ai repris certains éléments de l'application et je les ai améliorés. Ensuite, j'ai fini ce qu'il fallait pour la première version de l'application et je l'ai migrée sur <strong>Expo</strong>. Je participe encore à une refonte majeure de l'application principale de l'entreprise.
+            </div>
+          </div>
+        </div>
+      </div>
+      <div style="margin-top:20px;border-top:1px solid var(--win-border);padding-top:20px;">
+        <div class="ue-box">
+          <strong>Ce que j'en ai retiré :</strong> J'ai appris les bases de React.js et j'ai également renforcé ma compréhension des bases de données. Je les gère désormais plus efficacement, et j'ai découvert Expo, qui simplifie considérablement les phases de test pour l'application. Depuis le texte précédant, j'ai consolidé mes bases et je continue d'apprendre.
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- C++ -->
+  <div class="window" id="cpp">
+    <div class="win-bar">
+      <h3>Premier pas dans l'UE de C++</h3>
+      <div class="win-controls"><span></span><span></span><span></span></div>
+    </div>
+    <div class="win-body">
+      <div class="ue-lang-badge">C++</div>
+      <div class="ue-content">
+        <div class="ue-box">
+          N'ayant aucune expérience en C++, j'ai découvert ce langage au travers du cours, qui est bien construit et m'aide réellement dans mon apprentissage. Même si je trouve le C++ assez difficile, la progression proposée me permet d'avancer à mon rythme et de mieux comprendre les concepts au fur et à mesure.
+        </div>
+        <div class="ue-box">
+          J'ai terminé l'ensemble du contenu de l'UE, y compris les activités jusqu'au module 6 ainsi que le QCM final, qui s'est bien passé. Les projets fil rouge m'ont beaucoup aidé à mettre en pratique ce que j'ai appris. La dernière partie du projet, réalisée en groupe, s'est très bien déroulée : la collaboration était agréable et l'expérience vraiment sympa.
+        </div>
+        <div class="ue-box highlight">
+          <strong>En bref, cette UE m'a principalement donné l'occasion</strong> de me relancer dans la programmation et de prendre connaissance des particularités du langage.
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- GAME DESIGN -->
+  <div class="window" id="gamedesign">
+    <div class="win-bar">
+      <h3>UE de Game Design</h3>
+      <div class="win-controls"><span></span><span></span><span></span></div>
+    </div>
+    <div class="win-body">
+      <div class="ue-lang-badge">🎮 Game Design</div>
+      <div class="ue-content">
+        <div class="ue-box">
+          Dans cette UE, nous poursuivons notre apprentissage du Game Design. J'ai désormais terminé l'ensemble de l'UE et réalisé tous les rendus demandés. Le principal travail portait sur le <strong>One Pager</strong> de mon projet de fin d'année, que j'ai élaboré en groupe avec trois camarades.
+        </div>
+        <div class="ue-box highlight">
+          La principale difficulté a été de <strong>définir des bases solides</strong> pour le jeu tout en trouvant un équilibre qui convienne à chacun, afin que toutes les visions puissent s'exprimer au sein du projet.
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- USRS4F -->
+  <div class="window" id="usrs4f">
+    <div class="win-bar">
+      <h3>UE USRS4F — Développement Mobile</h3>
+      <div class="win-controls"><span></span><span></span><span></span></div>
+    </div>
+    <div class="win-body">
+      <div class="ue-lang-badge">📱 Mobile</div>
+      <div class="ue-content">
+        <div class="ue-box">
+          Pour l'UE dédiée à l'apprentissage sur mobile, je l'ai désormais entièrement terminée et, dans l'ensemble, tout s'est très bien passé. Cette unité m'a permis de comprendre concrètement comment programmer sur mobile avec Unity. J'ai pu assimiler les spécificités du développement mobile, notamment la gestion des interfaces, des interactions tactiles et des contraintes propres à ce support.
+        </div>
+        <div class="ue-box highlight">
+          Cet apprentissage m'est <strong>déjà utile</strong>, car notre projet de fin d'année se déroule justement sur mobile. Les notions abordées dans l'UE me servent directement dans la mise en place des fonctionnalités du jeu et dans la compréhension des bonnes pratiques liées à ce type de développement.
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- USRS4D -->
+  <div class="window" id="usrs4d">
+    <div class="win-bar">
+      <h3>UE USRS4D — Réseaux</h3>
+      <div class="win-controls"><span></span><span></span><span></span></div>
+    </div>
+    <div class="win-body">
+      <div class="ue-lang-badge">🌐 Réseaux</div>
+      <div class="ue-content">
+        <div class="ue-box">
+          Pour le cours de réseau, je viens de le commencer. Les trois premières séances ont surtout servi de rappels ou d'approfondissements de notions que nous avions déjà vues auparavant, ce qui m'a permis de me remettre rapidement dans le bain.
+        </div>
+        <div class="ue-box highlight">
+          Grâce à ça, le premier examen <strong>s'est bien passé</strong> et je me sens plutôt à l'aise pour la suite du module.
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- USRS4S -->
+  <div class="window" id="usrs4s">
+    <div class="win-bar">
+      <h3>UE USRS4S — Interaction Homme-Machine</h3>
+      <div class="win-controls"><span></span><span></span><span></span></div>
+    </div>
+    <div class="win-body">
+      <div class="ue-lang-badge" style="background:#901e1e;">⚠️ IHM</div>
+      <div class="ue-content">
+        <div class="ue-box highlight" style="background:#ffe0e0;color:#5a0a0a;">
+          Pour le cours d'Interaction Homme-Machine, j'ai beaucoup de mal à avancer. Je me perds facilement dans le contenu et j'ai du mal à rester concentré, car je trouve le cours assez ennuyeux. Du coup, il m'est compliqué de progresser réellement dedans, même en y consacrant du temps. <strong>C'est une UE qui me demande plus d'efforts que les autres</strong> pour rester motivé et comprendre où je vais.
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- USRS4Q -->
+  <div class="window" id="usrs4q">
+    <div class="win-bar">
+      <h3>USRS4Q — Conception 3D</h3>
+      <div class="win-controls"><span></span><span></span><span></span></div>
+    </div>
+    <div class="win-body">
+      <div class="ue-lang-badge">🖌️ 3D</div>
+      <div class="ue-content">
+        <div class="ue-box">
+          Le cours de conception 3D m'a permis de consolider les bases acquises dans l'UE de Blender en L1. J'ai réalisé une tête de fourmi pour m'entraîner à la retopologie.
+        </div>
+        <div class="ue-box highlight">
+          L'UE était assez courte mais <strong>assez instructive</strong>.
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- USRS4P -->
+  <div class="window" id="usrs4p">
+    <div class="win-bar">
+      <h3>USRS4P — Conception Sonore (L2)</h3>
+      <div class="win-controls"><span></span><span></span><span></span></div>
+    </div>
+    <div class="win-body">
+      <div class="ue-lang-badge">🔊 FMOD</div>
+      <div class="ue-content">
+        <div class="ue-box">
+          Dans l'UE de conception sonore, j'ai appris à me servir de <strong>FMOD</strong>. J'ai trouvé ça assez compliqué au début, mais après avoir compris comment me servir de l'outil, je l'ai trouvé bien plus simple.
+        </div>
+        <div class="ue-box highlight">
+          Dans le <strong>TP ELFI 2</strong>, j'ai appris que l'expérience sonore d'un utilisateur pouvait être extrêmement importante. Car elle peut permettre de diversifier un niveau, le faire complètement dans le noir et permettre au joueur de se repérer au son par exemple.
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PROJET FIN D'ANNEE -->
+  <div class="window" id="projet-fin">
+    <div class="win-bar">
+      <h3>Projet de fin d'année</h3>
+      <div class="win-controls"><span></span><span></span><span></span></div>
+    </div>
+    <div class="win-body">
+      <div class="ue-lang-badge">🏆 Projet Final</div>
+      <div class="ue-content">
+        <div class="ue-box">
+          Nous avons fini le projet de fin d'année, il est fonctionnel. Comme on avait pris le temps de bien répartir le travail, on a tous pu avancer sans se bloquer.
+        </div>
+        <div class="ue-box">
+          On avait également scopé un jeu très petit et on a pu l'agrandir au fur et à mesure, donc on n'a jamais eu de pression pour une feature ou autre.
+        </div>
+        <div class="ue-box highlight">
+          Les seuls points problématiques rencontrés lors du projet ont été l'affiche à réaliser. Aucun de nous n'étant graphiste, il a été compliqué de s'organiser pour ça. Et enfin, j'ai eu un souci de matériel pendant une période mais le groupe s'est adapté comme il fallait.
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TABLEAU COMPETENCES L2 -->
+  <div class="window" id="skills-l2">
+    <div class="win-bar">
+      <h3>Tableau de compétences — L2</h3>
+      <div class="win-controls"><span></span><span></span><span></span></div>
+    </div>
+    <div class="win-body">
+      <table class="skill-table">
+        <thead>
+          <tr>
+            <th>Compétence / Processus</th>
+            <th>Réalisé</th>
+            <th>Partiellement réalisé</th>
+            <th>Non réalisé</th>
+            <th>Groupe ✓</th>
+            <th>Groupe ✗</th>
+            <th>À étudier</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>C++</strong></td>
+            <td><span class="check yes">✓</span></td>
+            <td></td><td></td>
+            <td><span class="check yes">✓</span></td>
+            <td></td><td></td>
+          </tr>
+          <tr>
+            <td><strong>Game Design</strong></td>
+            <td><span class="check yes">✓</span></td>
+            <td></td><td></td>
+            <td><span class="check yes">✓</span></td>
+            <td></td><td></td>
+          </tr>
+          <tr>
+            <td><strong>USRS4S</strong></td>
+            <td></td>
+            <td><span class="check partial">~</span></td>
+            <td></td><td></td><td></td>
+            <td><span class="check study">📖</span></td>
+          </tr>
+          <tr>
+            <td><strong>USRS4D</strong></td>
+            <td></td>
+            <td><span class="check partial">~</span></td>
+            <td></td><td></td><td></td>
+            <td><span class="check study">📖</span></td>
+          </tr>
+          <tr>
+            <td><strong>USRS4Q</strong></td>
+            <td></td>
+            <td><span class="check partial">~</span></td>
+            <td></td><td></td><td></td>
+            <td><span class="check study">📖</span></td>
+          </tr>
+          <tr>
+            <td><strong>USRS4N</strong></td>
+            <td></td>
+            <td><span class="check partial">~</span></td>
+            <td></td><td></td><td></td>
+            <td><span class="check study">📖</span></td>
+          </tr>
+          <tr>
+            <td><strong>USRS4F</strong></td>
+            <td><span class="check yes">✓</span></td>
+            <td></td><td></td><td></td><td></td>
+            <td><span class="check study">📖</span></td>
+          </tr>
+          <tr>
+            <td><strong>USRS4P</strong></td>
+            <td></td>
+            <td><span class="check partial">~</span></td>
+            <td></td><td></td><td></td>
+            <td><span class="check study">📖</span></td>
+          </tr>
+        </tbody>
+      </table>
+      <div style="margin-top:16px;display:flex;gap:16px;flex-wrap:wrap;">
+        <span><span class="check yes">✓</span> Réalisé</span>
+        <span><span class="check partial">~</span> Partiellement réalisé</span>
+        <span><span class="check no">✗</span> Non réalisé</span>
+        <span><span class="check study">📖</span> À étudier</span>
+      </div>
+    </div>
+  </div>
+
+</main>
+
+<script>
+  // Active nav link on scroll
+  const sections = document.querySelectorAll('[id]');
+  const navLinks = document.querySelectorAll('nav a');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        navLinks.forEach(l => l.classList.remove('active'));
+        const link = document.querySelector(`nav a[href="#${e.target.id}"]`);
+        if (link) link.classList.add('active');
+      }
+    });
+  }, { threshold: 0.3 });
+  sections.forEach(s => observer.observe(s));
+</script>
+</body>
+</html>
